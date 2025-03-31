@@ -29,6 +29,8 @@ curl -X POST \
  http://localhost:3000/upload
 ```
 
+You can see in the server logs, it takes a second to write the data to neo4j
+
 Navigate to 
 
 http://localhost:3000/map?name=App&node_type=Function
