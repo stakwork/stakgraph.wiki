@@ -10,6 +10,12 @@ this will clone the demo-repo into your /tmp directory, and parse it, creating 2
 
 #### in mcp directory
 
+bring up neo4j:
+
+`docker-compose up -d`
+
+run the server:
+
 `yarn`
 
 `yarn dev`
