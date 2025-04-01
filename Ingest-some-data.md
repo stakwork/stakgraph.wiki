@@ -1,8 +1,10 @@
 ### how to get repo data into a graph
 
-#### LSP
+#### LSP:
 
-check the main [README.md](../blob/master/README.md) file on how to install LSPs. Install the Go and Typescript ones
+Check the main [README.md](../blob/master/README.md) file on how to install LSPs. Install the Go and Typescript ones
+
+Run the code parser:
 
 ```
 export REPO_URL="https://github.com/stakwork/demo-repo.git"
@@ -12,13 +14,13 @@ OUTPUT_FORMAT=jsonl cargo run --bin urls
 
 this will clone the demo-repo into your /tmp directory, and parse it, creating 2 jsonl files (nodes and edges) in ast/examples
 
-#### in mcp directory
+#### in mcp directory:
 
-bring up neo4j:
+Bring up neo4j:
 
 `docker-compose up -d`
 
-run the server:
+Run the server:
 
 `yarn`
 
