@@ -2,7 +2,7 @@
 
 #### LSP
 
-check the main [../blob/master/README.md](README.md) file on how to install LSPs. Install the Go and Typescript ones
+check the main [README.md](../blob/master/README.md) file on how to install LSPs. Install the Go and Typescript ones
 
 ```
 export REPO_URL="https://github.com/stakwork/demo-repo.git"
