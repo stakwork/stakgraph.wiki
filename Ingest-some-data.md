@@ -50,4 +50,4 @@ MATCH (root {name: 'App'})-[:CALLS|HANDLER|CONTAINS*]->(child)
 RETURN root,child
 ```
 
-[[/mcp/docs/neo4j_screenshot.png|SCREENSHOT]]
+[[https://github.com/stakwork/stakgraph/blob/main/mcp/docs/neo4j_screenshot.png|alt=screenshot]]
