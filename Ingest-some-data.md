@@ -9,7 +9,8 @@ Run the code parser:
 ```
 export REPO_URL="https://github.com/stakwork/demo-repo.git"
 export LSP_SKIP_POST_CLONE=1
-OUTPUT_FORMAT=jsonl cargo run --bin urls
+export USE_LSP=false
+OUTPUT_FORMAT=jsonl cargo run --bin index
 ```
 
 this will clone the demo-repo into your /tmp directory, and parse it, creating 2 jsonl files (nodes and edges) in ast/examples
@@ -42,3 +43,5 @@ Navigate to
 http://localhost:3000/map?name=App&node_type=Function
 
 In your browser to see a simple sub-tree of links from the main App component in the frontend
+
+You can also go to http://localhost:7474/browser/ in your browser to query your codebase in the neo4j UI
