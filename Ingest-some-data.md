@@ -49,3 +49,5 @@ You can also go to http://localhost:7474/browser/ in your browser to query your 
 MATCH (root {name: 'App'})-[:CALLS|HANDLER|CONTAINS*]->(child)
 RETURN root,child
 ```
+
+[[/mcp/docs/neo4j_screenshot.png|SCREENSHOT]]
