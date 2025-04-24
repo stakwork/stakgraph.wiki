@@ -44,7 +44,7 @@ http://localhost:3000/map?name=App&node_type=Function
 
 In your browser to see a simple sub-tree of links from the main App component in the frontend
 
-You can also go to http://localhost:7474/browser/ in your browser to query your codebase in the neo4j UI (password is testtest):
+You can also go to http://localhost:7474/browser/ in your browser to query your codebase in the neo4j UI (username `neo4j`, password `testtest`):
 ```
 MATCH (root {name: 'App'})-[:CALLS|HANDLER|CONTAINS*]->(child)
 RETURN root,child
