@@ -52,7 +52,7 @@ Note: If both `REPO_PATH` and `REPO_URL` are set, the local path (`REPO_PATH`) t
 Build and run the server with Neo4j support:
 
 ```bash
-cargo run --bin standalone
+cargo run --bin standalone --features neo4j
 ```
 
 The server will listen on port 7777 by default.
@@ -112,7 +112,7 @@ curl -X POST http://localhost:7777/clear
 
 ```bash
 export REPO_PATH=export REPO_PATH=/Users/Projects/stakgraph
-cargo run --bin standalone
+cargo run --bin standalone --features neo4j
 # In another terminal:
 curl -X POST http://localhost:7777/process \
   -H "Content-Type: application/json" \
@@ -123,7 +123,7 @@ curl -X POST http://localhost:7777/process \
 
 ```bash
 export REPO_URL="https://github.com/stakwork/stakgraph.git"
-cargo run --bin standalone
+cargo run --bin standalone --features neo4j
 # In another terminal:
 curl -X POST http://localhost:7777/process \
   -H "Content-Type: application/json" \
