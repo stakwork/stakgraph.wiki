@@ -1,12 +1,11 @@
 ## Stakgraph: Running the Standalone Server and Managing Graphs
 
-Welcome to the Stakgraph documentation!
 
 This guide will walk you through spinning up the Neo4j database, configuring your environment, and using the standalone server to ingest, update, or clear your code graph.
 
 ### 1. Prerequisites
 
-- Docker installed on your machine
+- Docker is installed on your machine
 - Rust toolchain (for building/running the server)
 - (Optional) A **GitHub Personal Access Token** if you want to ingest private repositories
 
@@ -83,8 +82,30 @@ Clears all nodes and edges from the graph.
 curl -X POST http://localhost:7777/clear
 ```
 
+### Example 
+**Local Flow**
+
+```bash
+export REPO_PATH=export REPO_PATH=/Users/Projects/stakgraph
+cargo run --bin standalone --features neo4j
+# In another terminal:
+curl -X POST http://localhost:7777/ingest
+```
+
+**Remote Flow**
+
+```bash
+export REPO_URL="https://github.com/stakwork/stakgraph.git"
+cargo run --bin standalone --features neo4j
+# In another terminal:
+curl -X POST http://localhost:7777/ingest
+```
+
+**Wait for a while, depending on the size of your repo.**
+
+<img width="1402" alt="Screenshot 2025-05-22 at 10 44 45 PM" src="https://github.com/user-attachments/assets/fa18d719-48ff-43ad-9131-6a135529acd0" />
+
 ---
 
 **Happy graphing!**
-
 For more details, see the source code or open an issue.
