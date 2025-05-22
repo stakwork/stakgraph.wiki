@@ -1,0 +1,90 @@
+## Stakgraph: Running the Standalone Server and Managing Graphs
+
+Welcome to the Stakgraph documentation!
+
+This guide will walk you through spinning up the Neo4j database, configuring your environment, and using the standalone server to ingest, update, or clear your code graph.
+
+### 1. Prerequisites
+
+- Docker installed on your machine
+- Rust toolchain (for building/running the server)
+- (Optional) A **GitHub Personal Access Token** if you want to ingest private repositories
+
+### 2. Start Neo4j with Docker
+
+The project provides a docker-compose.yaml and a custom Dockerfile.neo4j for a ready-to-use Neo4j instance with plugins.
+
+**Step 1: Start Neo4j with Docker Compose**
+
+```bash
+cd mcp
+docker-compose up -d neo4j
+```
+
+- Neo4j Browser: http://localhost:7474
+- Bolt port: 7687
+- Default credentials:
+  - Username: neo4j
+  - Password: testtest
+
+### 3. Configure Environment Variables
+
+**For Local Repository**
+
+```bash
+export REPO_PATH=/absolute/path/to/your/local/repo
+```
+
+**For Remote Repository**
+
+```bash
+export REPO_URL=https://github.com/youruser/yourrepo.git
+export USERNAME=your_github_username         # Only needed for private repos
+export PAT=your_github_pat                   # Only needed for private repos
+```
+
+Note: If both `REPO_PATH` and `REPO_URL` are set, the local path (`REPO_PATH`) takes priority
+
+### 4. Run the Standalone Server
+
+Build and run the server with Neo4j support:
+
+```bash
+cargo run --bin standalone --features neo4j
+```
+
+The server will listen on port 7777 by default.
+
+### 5. Using the API Endpoints
+
+You can interact with the server using `curl` or any HTTP client.
+
+**Ingest (Full Graph Build)**
+
+Builds the full graph from the latest state of your repo.
+
+```bash
+curl -X POST http://localhost:7777/ingest
+```
+
+**Process (Incremental Update)**
+
+Updates the graph only if the repository has changed since the last ingest.
+
+```bash
+curl -X POST http://localhost:7777/process
+```
+
+**Clear (Delete All Graph Data)**
+
+Clears all nodes and edges from the graph.
+
+```bash
+curl -X POST http://localhost:7777/clear
+```
+
+---
+
+**Happy graphing!**
+
+For more details, see the source code or open an issue.
