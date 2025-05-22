@@ -28,6 +28,9 @@ docker-compose up -d neo4j
 
 ### 3. Configure Environment Variables
 
+```bash
+export USE_LSP=false
+```
 **For Local Repository**
 
 ```bash
@@ -49,7 +52,7 @@ Note: If both `REPO_PATH` and `REPO_URL` are set, the local path (`REPO_PATH`) t
 Build and run the server with Neo4j support:
 
 ```bash
-cargo run --bin standalone --features neo4j
+cargo run --bin standalone
 ```
 
 The server will listen on port 7777 by default.
@@ -62,16 +65,38 @@ You can interact with the server using `curl` or any HTTP client.
 
 Builds the full graph from the latest state of your repo.
 
+For local repo:
+
 ```bash
-curl -X POST http://localhost:7777/ingest
+curl -X POST http://localhost:7777/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"repo_path":"/Users/youruser/Projects/stakgraph"}'
+```
+
+**For a remote public repo:**
+
+```bash
+curl -X POST http://localhost:7777/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"repo_url":"https://github.com/stakwork/stakgraph.git"}'
+```
+**For a remote private repo:**
+
+```bash
+curl -X POST http://localhost:7777/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"repo_url":"https://github.com/youruser/yourprivaterepo.git","username":"yourusername","pat":"yourtoken"}'
 ```
 
 **Process (Incremental Update)**
 
 Updates the graph only if the repository has changed since the last ingest.
 
+Example
 ```bash
-curl -X POST http://localhost:7777/process
+curl -X POST http://localhost:7777/process \
+  -H "Content-Type: application/json" \
+  -d '{"repo_url":"https://github.com/stakwork/stakgraph.git"}'
 ```
 
 **Clear (Delete All Graph Data)**
@@ -87,18 +112,22 @@ curl -X POST http://localhost:7777/clear
 
 ```bash
 export REPO_PATH=export REPO_PATH=/Users/Projects/stakgraph
-cargo run --bin standalone --features neo4j
+cargo run --bin standalone
 # In another terminal:
-curl -X POST http://localhost:7777/ingest
+curl -X POST http://localhost:7777/process \
+  -H "Content-Type: application/json" \
+  -d '{"repo_path":"/Users/youruser/Projects/stakgraph"}'
 ```
 
 **Remote Flow**
 
 ```bash
 export REPO_URL="https://github.com/stakwork/stakgraph.git"
-cargo run --bin standalone --features neo4j
+cargo run --bin standalone
 # In another terminal:
-curl -X POST http://localhost:7777/ingest
+curl -X POST http://localhost:7777/process \
+  -H "Content-Type: application/json" \
+  -d '{"repo_url":"https://github.com/stakwork/stakgraph.git"}'
 ```
 
 **Wait for a while, depending on the size of your repo.**
